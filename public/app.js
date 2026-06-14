@@ -422,11 +422,18 @@ function setupUsersListeners() {
     e.preventDefault();
     
     const id = document.getElementById('user-id').value;
+    const emailVal = document.getElementById('user-email').value;
     const senhaVal = document.getElementById('user-senha').value;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailVal)) {
+      showToast('Por favor, insira um email válido.', 'error');
+      return;
+    }
     
     const userData = {
       nome: document.getElementById('user-nome').value,
-      email: document.getElementById('user-email').value,
+      email: emailVal,
       perfil: document.getElementById('user-perfil').value,
       ativo: document.getElementById('user-ativo').checked ? 1 : 0
     };
