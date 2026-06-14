@@ -172,6 +172,11 @@ app.post('/api/users', (req, res) => {
     return res.status(400).json({ error: "Nome, email, senha e perfil são campos obrigatórios." });
   }
 
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ error: "Formato de email inválido." });
+  }
+
   if (perfil !== 'admin' && perfil !== 'user') {
     return res.status(400).json({ error: "O perfil deve ser 'admin' ou 'user'." });
   }
@@ -207,6 +212,11 @@ app.put('/api/users/:id', (req, res) => {
 
   if (!nome || !email || !perfil) {
     return res.status(400).json({ error: "Nome, email e perfil são campos obrigatórios." });
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ error: "Formato de email inválido." });
   }
 
   if (perfil !== 'admin' && perfil !== 'user') {
