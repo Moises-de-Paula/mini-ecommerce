@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Shop Manager | Painel de Controle</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </div>
+        <span class="brand-name">E-Shop Admin</span>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="dashboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="10" rx="1"/><rect width="7" height="5" x="3" y="14" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-tab="produtos">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Produtos</span>
+        </button>
+        <button class="nav-item" data-tab="usuarios">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Usuários</span>
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="profile-avatar">AD</div>
+          <div class="profile-info">
+            <span class="profile-name">Administrador</span>
+            <span class="profile-role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Header -->
+      <header class="main-header">
+        <div class="header-title-container">
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle" class="text-muted">Visão geral do seu e-commerce</p>
+        </div>
+        <div class="header-actions">
+          <span class="status-indicator">
+            <span class="dot green"></span> Sistema Online
+          </span>
+        </div>
+      </header>
+
+      <!-- VIEW: Dashboard -->
+      <section id="view-dashboard" class="tab-view active">
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Total de Produtos</span>
+              <div class="metric-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="stat-total-products">0</div>
+            <div class="metric-footer">
+              <span class="metric-trend green" id="stat-active-products-count">0 ativos</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Estoque Total</span>
+              <div class="metric-icon purple">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="stat-total-stock">0</div>
+            <div class="metric-footer">
+              <span class="metric-trend text-muted" id="stat-out-of-stock-count">0 sem estoque</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title">Total de Usuários</span>
+              <div class="metric-icon orange">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+            </div>
+            <div class="metric-value" id="stat-total-users">0</div>
+            <div class="metric-footer">
+              <span class="metric-trend green" id="stat-active-users-count">0 ativos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Content Grid -->
+        <div class="dashboard-grid">
+          <!-- Overview info card -->
+          <div class="welcome-card card">
+            <h2>Bem-vindo de volta!</h2>
+            <p>Este é o painel de controle do seu mini e-commerce. Aqui você pode gerenciar rapidamente o catálogo de produtos e os usuários cadastrados com permissões administrativas.</p>
+            <div class="welcome-actions">
+              <button class="btn btn-primary" onclick="switchTab('produtos')">
+                Ver Catálogo de Produtos
+              </button>
+              <button class="btn btn-secondary" onclick="switchTab('usuarios')">
+                Gerenciar Usuários
+              </button>
+            </div>
+          </div>
+          
+          <!-- Recent Activity / Info -->
+          <div class="info-card card">
+            <h3>Sobre a Aplicação</h3>
+            <ul class="info-list">
+              <li>
+                <span class="bullet"></span>
+                <div>
+                  <strong>Backend:</strong>
+                  <span class="text-muted">Node.js + Express REST API rodando localmente</span>
+                </div>
+              </li>
+              <li>
+                <span class="bullet"></span>
+                <div>
+                  <strong>Banco de Dados:</strong>
+                  <span class="text-muted">SQLite (persistência relacional com arquivo local)</span>
+                </div>
+              </li>
+              <li>
+                <span class="bullet"></span>
+                <div>
+                  <strong>Frontend:</strong>
+                  <span class="text-muted">HTML5, CSS3 Customizado e JavaScript Vanilla assíncrono</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Produtos -->
+      <section id="view-produtos" class="tab-view">
+        <!-- Controls bar -->
+        <div class="table-controls">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="search-products" placeholder="Buscar produtos por nome ou descrição...">
+          </div>
+          <div class="filter-group">
+            <select id="filter-product-category">
+              <option value="">Todas as categorias</option>
+              <option value="Vestuário">Vestuário</option>
+              <option value="Calçados">Calçados</option>
+              <option value="Utilidades">Utilidades</option>
+              <option value="Eletrônicos">Eletrônicos</option>
+            </select>
+            <button class="btn btn-primary" id="btn-add-product">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              Novo Produto
+            </button>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-card card">
+          <div class="table-responsive">
+            <table class="data-table" id="table-products">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Categoria</th>
+                  <th>Preço</th>
+                  <th>Estoque</th>
+                  <th>Status</th>
+                  <th class="text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body">
+                <!-- Carregado via Javascript -->
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-4">Carregando produtos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: Usuários -->
+      <section id="view-usuarios" class="tab-view">
+        <!-- Controls bar -->
+        <div class="table-controls">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="search-users" placeholder="Buscar usuários por nome ou email...">
+          </div>
+          <button class="btn btn-primary" id="btn-add-user">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Novo Usuário
+          </button>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-card card">
+          <div class="table-responsive">
+            <table class="data-table" id="table-users">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nome</th>
+                  <th>Email</th>
+                  <th>Perfil</th>
+                  <th>Status</th>
+                  <th class="text-right">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body">
+                <!-- Carregado via Javascript -->
+                <tr>
+                  <td colspan="6" class="text-center text-muted py-4">Carregando usuários...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Produto Form (Criar/Editar) -->
+  <div class="modal-backdrop" id="modal-product">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="product-modal-title">Novo Produto</h3>
+        <button class="btn-close-modal" id="btn-close-product-modal">&times;</button>
+      </div>
+      <form id="form-product">
+        <input type="hidden" id="product-id">
+        <div class="form-group">
+          <label for="product-nome">Nome do Produto <span class="required">*</span></label>
+          <input type="text" id="product-nome" required placeholder="Ex: Tênis Air Max">
+        </div>
+        <div class="form-group">
+          <label for="product-descricao">Descrição</label>
+          <textarea id="product-descricao" rows="3" placeholder="Insira uma descrição detalhada..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label for="product-preco">Preço (R$) <span class="required">*</span></label>
+            <input type="number" id="product-preco" step="0.01" min="0" required placeholder="0.00">
+          </div>
+          <div class="form-group col-6">
+            <label for="product-estoque">Quantidade em Estoque <span class="required">*</span></label>
+            <input type="number" id="product-estoque" min="0" required placeholder="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="product-categoria">Categoria <span class="required">*</span></label>
+          <select id="product-categoria" required>
+            <option value="" disabled selected>Selecione uma categoria</option>
+            <option value="Vestuário">Vestuário</option>
+            <option value="Calçados">Calçados</option>
+            <option value="Utilidades">Utilidades</option>
+            <option value="Eletrônicos">Eletrônicos</option>
+          </select>
+        </div>
+        <div class="form-group-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="product-ativo" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Produto Ativo (disponível no catálogo)</span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-product">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-product">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Usuário Form (Criar/Editar) -->
+  <div class="modal-backdrop" id="modal-user">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="user-modal-title">Novo Usuário</h3>
+        <button class="btn-close-modal" id="btn-close-user-modal">&times;</button>
+      </div>
+      <form id="form-user">
+        <input type="hidden" id="user-id">
+        <div class="form-group">
+          <label for="user-nome">Nome Completo <span class="required">*</span></label>
+          <input type="text" id="user-nome" required placeholder="Ex: João da Silva">
+        </div>
+        <div class="form-group">
+          <label for="user-email">Email <span class="required">*</span></label>
+          <input type="email" id="user-email" required placeholder="Ex: joao@exemplo.com">
+        </div>
+        <div class="form-group">
+          <label for="user-senha">Senha <span class="required" id="user-senha-required">*</span></label>
+          <input type="password" id="user-senha" placeholder="Insira a senha do usuário">
+          <small class="form-hint" id="user-senha-hint"></small>
+        </div>
+        <div class="form-group">
+          <label for="user-perfil">Perfil de Acesso <span class="required">*</span></label>
+          <select id="user-perfil" required>
+            <option value="" disabled selected>Selecione um perfil</option>
+            <option value="admin">Administrador (admin)</option>
+            <option value="user">Usuário Comum (user)</option>
+          </select>
+        </div>
+        <div class="form-group-toggle">
+          <label class="toggle-switch">
+            <input type="checkbox" id="user-ativo" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="toggle-label">Usuário Ativo (acesso permitido)</span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-user">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="btn-save-user">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
